@@ -9,7 +9,8 @@ import { cartRouter } from "./routes/cart.js"
 dotenv.config()
 
 const app = express()
-const PORT = 8000
+//const PORT = 8000
+const PORT = process.env.PORT || 8000; // use Render's PORT first
 const secret = process.env.MAMI_NICKZ_SESSION_SECRET
 
 app.use(express.json())
@@ -31,9 +32,15 @@ app.use("/api/products", productsRouter)
 app.use("/api/auth/me", meRouter)
 app.use("/api/auth", authRouter)
 app.use("/api/cart", cartRouter)
-
+/*
 app.listen(PORT, () => {
     console.log(`Server is running at ${PORT}`)
+}).on("error", (err) => {
+    console.error(`Server encountered error on ${err}`)
+})
+*/
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
 }).on("error", (err) => {
     console.error(`Server encountered error on ${err}`)
 })
